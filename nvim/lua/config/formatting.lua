@@ -25,6 +25,8 @@ require("conform").setup({
 		typescriptreact = biome_or_prettier,
 		css = biome_or_prettier,
 		html = { "prettierd" },
+		-- Needs prettier-plugin-svelte in the project; biome formats .svelte only in part.
+		svelte = { "prettierd" },
 		markdown = { "prettierd" },
 		yaml = { "prettierd" },
 		graphql = { "prettierd" },

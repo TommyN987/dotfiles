@@ -114,7 +114,7 @@ These go in the README and in the health check:
 ## 4. Language intelligence — MUST
 
 - **4.1** Treesitter (nvim-treesitter `main`) — MUST.
-  - **4.1.1** Parsers: rust, typescript, tsx, javascript, html, css, go, python, graphql, sql, toml, yaml, json, lua, markdown, markdown_inline, bash — MUST.
+  - **4.1.1** Parsers: rust, typescript, tsx, javascript, html, css, go, python, graphql, sql, toml, yaml, json, lua, markdown, markdown_inline, bash, svelte — MUST.
     - Done: `:checkhealth nvim-treesitter` lists them all.
   - **4.1.2** Highlighting is switched on per filetype with `vim.treesitter.start()` — MUST.
     - Done: `:Inspect` in a `.rs` file shows treesitter highlight groups.
@@ -131,7 +131,7 @@ These go in the README and in the health check:
     - It installs on `VimEnter` (C).
     - Done: on a fresh clone, startup installs everything on the list without being asked.
   - **4.2.2** An explicit `vim.lsp.enable{...}` list — MUST.
-    - Servers: tsc, tailwindcss, cssls, html, emmet_language_server, eslint, biome, gopls, basedpyright, ruff, graphql, postgres_lsp, sqruff, taplo, yamlls, marksman, lua_ls, surql.
+    - Servers: tsc, tailwindcss, cssls, html, emmet_language_server, svelte, eslint, biome, gopls, basedpyright, ruff, graphql, postgres_lsp, sqruff, taplo, yamlls, marksman, lua_ls, surql.
     - rust-analyzer comes from rustup through rustaceanvim, not lspconfig.
     - Done: in a `.tsx` file, `:lsp` lists `tsc` and `tailwindcss`, plus eslint or biome where the project has a config for them. It never lists lspconfig's `rust_analyzer`.
   - **4.2.3** Per-server overrides — MUST. Overrides of lspconfig's configs go in `after/lsp/`, which is what overrides a plugin's `lsp/*.lua` (`:help lsp-config`). Servers lspconfig doesn't have go in `lsp/`.
@@ -162,6 +162,7 @@ These go in the README and in the health check:
     | Filetype | Formatter |
     |---|---|
     | TS/JS/CSS/HTML/Markdown/YAML/GraphQL | prettierd, or biome where `biome.json` exists |
+    | Svelte | prettierd, with the project's `prettier-plugin-svelte` |
     | Rust | rustfmt |
     | Go | goimports + gofumpt |
     | Python | ruff |

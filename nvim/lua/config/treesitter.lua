@@ -30,6 +30,7 @@ local parsers = {
 	"rust",
 	"sql",
 	"surrealql",
+	"svelte",
 	"toml",
 	"tsx",
 	"typescript",

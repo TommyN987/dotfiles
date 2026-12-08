@@ -27,6 +27,7 @@ M.lsp_servers = {
 	"cssls",
 	"html",
 	"emmet_language_server",
+	"svelte",
 	"eslint",
 	"biome",
 	"gopls",

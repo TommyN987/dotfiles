@@ -155,6 +155,7 @@ Every syntax colour keeps a contrast of 4.1 or more on them.
 |---|---|
 | TS/TSX | `tsc` (TypeScript 7) |
 | Web | `tailwindcss`, `cssls`, `html`, `emmet_language_server` |
+| Svelte | `svelte` |
 | Linting | `eslint`, `biome` (each only where its config file exists) |
 | Go | `gopls` |
 | Python | `basedpyright`, `ruff` |
@@ -165,7 +166,7 @@ Every syntax colour keeps a contrast of 4.1 or more on them.
 | SurrealQL | `surql` (`surreal lsp stdio`, not from Mason) |
 | Rust | rust-analyzer (rustup, through rustaceanvim) |
 
-**Parsers:** bash, css, go, graphql, html, javascript, json, lua, markdown, markdown_inline, python, rust, sql, surrealql (pinned commit), toml, tsx, typescript, yaml.
+**Parsers:** bash, css, go, graphql, html, javascript, json, lua, markdown, markdown_inline, python, rust, sql, surrealql (pinned commit), svelte, toml, tsx, typescript, yaml.
 
 **Diagnostics:**
 - Signs in the gutter only, with no text in the buffer. A line shows its worst diagnostic.
@@ -189,6 +190,7 @@ Every syntax colour keeps a contrast of 4.1 or more on them.
 |---|---|
 | JS/TS/JSX/TSX/CSS | biome where the project has a biome config, otherwise prettierd |
 | HTML, Markdown, YAML, GraphQL | prettierd |
+| Svelte | prettierd. Needs `prettier-plugin-svelte` in the project |
 | Rust | rustfmt (rustup) |
 | Go | goimports, then gofumpt |
 | Python | ruff format |
@@ -344,6 +346,7 @@ blink downloads its prebuilt matcher for its release tag. If that fails, it fall
 - **Chrome debugging** is configured but untested: Chrome isn't installed on the Arch machine, and it's unknown whether it works from WSL.
 - **Debugging Rust tests** doesn't go through nextest. The test binary runs directly, so settings from `.config/nextest.toml` (environment variables, setup scripts) don't apply while debugging.
 - **mini.ai replaces Neovim's built-in visual `an` / `in`** (select by syntax node) with "around/inside next".
+- **References and renames from `.ts` files don't reach `.svelte` files.** That needs `typescript-svelte-plugin`, a plugin for the old TypeScript server; `tsc` (TypeScript 7) can't load plugins.
 - **The WSL clipboard** (`wl-clipboard`) is untested; it needs the work laptop.
 
 ## Plugins and versions
