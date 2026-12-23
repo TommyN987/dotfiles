@@ -73,8 +73,8 @@ All of the config's Lua modules live under `lua/config/` (changed while coding, 
     - Done: each ERROR contains a command for the current OS.
   - **2.5.4** On WSL, report an error when the clipboard tool is tmux — MUST.
     - Done: with `wl-clipboard` uninstalled, the check reports an ERROR.
-- **2.6** Recognize `*.surql` as the filetype `surql` — MUST.
-  - Done: opening `x.surql` gives `:set ft?` = `surql`.
+- **2.6** Recognize `*.surql` as the filetype `surql` and `*.mdx` as `mdx` — MUST.
+  - Done: opening `x.surql` gives `:set ft?` = `surql`; `x.mdx` gives `mdx`.
 - **2.7** Use the built-in `.editorconfig` support for per-project indentation (P) — SHOULD.
   - Done: in a project with `indent_size = 2`, `:set shiftwidth?` reports `2`.
   - Per-language indentation files — WONT. The old Python and TSX ones duplicated the global settings.
@@ -114,7 +114,7 @@ These go in the README and in the health check:
 ## 4. Language intelligence — MUST
 
 - **4.1** Treesitter (nvim-treesitter `main`) — MUST.
-  - **4.1.1** Parsers: rust, typescript, tsx, javascript, html, css, go, python, graphql, sql, toml, yaml, json, lua, markdown, markdown_inline, bash, svelte — MUST.
+  - **4.1.1** Parsers: rust, typescript, tsx, javascript, html, css, go, python, graphql, sql, toml, yaml, json, lua, markdown, markdown_inline, bash, svelte, astro — MUST. MDX uses the markdown parser.
     - Done: `:checkhealth nvim-treesitter` lists them all.
   - **4.1.2** Highlighting is switched on per filetype with `vim.treesitter.start()` — MUST.
     - Done: `:Inspect` in a `.rs` file shows treesitter highlight groups.
@@ -131,7 +131,7 @@ These go in the README and in the health check:
     - It installs on `VimEnter` (C).
     - Done: on a fresh clone, startup installs everything on the list without being asked.
   - **4.2.2** An explicit `vim.lsp.enable{...}` list — MUST.
-    - Servers: tsc, tailwindcss, cssls, html, emmet_language_server, svelte, eslint, biome, gopls, basedpyright, ruff, graphql, postgres_lsp, sqruff, taplo, yamlls, marksman, lua_ls, surql.
+    - Servers: tsc, tailwindcss, cssls, html, emmet_language_server, svelte, astro, mdx_analyzer, eslint, biome, gopls, basedpyright, ruff, graphql, postgres_lsp, sqruff, taplo, yamlls, marksman, lua_ls, surql.
     - rust-analyzer comes from rustup through rustaceanvim, not lspconfig.
     - Done: in a `.tsx` file, `:lsp` lists `tsc` and `tailwindcss`, plus eslint or biome where the project has a config for them. It never lists lspconfig's `rust_analyzer`.
   - **4.2.3** Per-server overrides — MUST. Overrides of lspconfig's configs go in `after/lsp/`, which is what overrides a plugin's `lsp/*.lua` (`:help lsp-config`). Servers lspconfig doesn't have go in `lsp/`.
@@ -161,8 +161,9 @@ These go in the README and in the health check:
 
     | Filetype | Formatter |
     |---|---|
-    | TS/JS/CSS/HTML/Markdown/YAML/GraphQL | prettierd, or biome where `biome.json` exists |
+    | TS/JS/CSS/HTML/Markdown/MDX/YAML/GraphQL | prettierd, or biome where `biome.json` exists |
     | Svelte | prettierd, with the project's `prettier-plugin-svelte` |
+    | Astro | prettierd, with the project's `prettier-plugin-astro` |
     | Rust | rustfmt |
     | Go | goimports + gofumpt |
     | Python | ruff |
@@ -285,6 +286,8 @@ Each item is done when its check passes:
   - If it doesn't, that's a named problem to fix.
 - **12.4** The old hard-coded Tokyo Night heading colours — WONT. They would clash with silkcircuit.
 - **12.5** Covered elsewhere: marksman (4.2.2), prettier (4.4.1) and the markdown parsers (4.1.1).
+- **12.6** MDX gets the same rendering and settings, except `textwidth=0` and `{/* */}` comments — MUST.
+  - Done: in a `.mdx` file, `gcc` on a component line gives `{/* <Chart /> */}`; in a `.md` file it still gives `<!-- -->`.
 
 ## 13. Keymaps
 

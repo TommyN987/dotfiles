@@ -64,14 +64,15 @@ All plugins were added on 2026-10-20.
 |---|---|
 | `init.lua` | Load order: options → keymaps → filetypes → pack hooks → modules |
 | `lua/config/options.lua`, `keymaps.lua` | Editor options and core keymaps |
-| `lua/config/filetypes.lua` | `*.surql` → `surql` |
+| `lua/config/filetypes.lua` | `*.surql` → `surql`, `*.mdx` → `mdx` |
 | `lua/config/pack.lua` | Plugin build steps (`PackChanged`), last-update time |
 | `lua/config/health.lua` | `:checkhealth config`; modules list their tools with `declare_tool()` |
 | `lua/config/<capability>.lua` | One module per section below |
 | `lua/config/statusline.lua` | The statusline |
 | `lsp/surql.lua` | SurrealQL server config (not in lspconfig) |
 | `after/lsp/lua_ls.lua` | Override of lspconfig's `lua_ls` |
-| `after/ftplugin/markdown.lua` | Markdown editing settings |
+| `after/ftplugin/markdown.lua`, `mdx.lua` | Markdown and MDX editing settings |
+| `after/queries/markdown/highlights.scm` | Makes `gc` use `{/* */}` in MDX |
 | `spell/en.utf-8.add` | Your spelling dictionary (`zg`); the compiled `.spl` is rebuilt on startup and not committed |
 | `nvim-pack-lock.json` | Exact plugin revisions; commit it |
 
@@ -156,6 +157,8 @@ Every syntax colour keeps a contrast of 4.1 or more on them.
 | TS/TSX | `tsc` (TypeScript 7) |
 | Web | `tailwindcss`, `cssls`, `html`, `emmet_language_server` |
 | Svelte | `svelte` |
+| Astro | `astro`. Needs TypeScript 6 or older in the project |
+| MDX | `mdx_analyzer`: heading links, link targets, folding. No TypeScript features |
 | Linting | `eslint`, `biome` (each only where its config file exists) |
 | Go | `gopls` |
 | Python | `basedpyright`, `ruff` |
@@ -166,7 +169,7 @@ Every syntax colour keeps a contrast of 4.1 or more on them.
 | SurrealQL | `surql` (`surreal lsp stdio`, not from Mason) |
 | Rust | rust-analyzer (rustup, through rustaceanvim) |
 
-**Parsers:** bash, css, go, graphql, html, javascript, json, lua, markdown, markdown_inline, python, rust, sql, surrealql (pinned commit), svelte, toml, tsx, typescript, yaml.
+**Parsers:** astro, bash, css, go, graphql, html, javascript, json, lua, markdown, markdown_inline, python, rust, sql, surrealql (pinned commit), svelte, toml, tsx, typescript, yaml. MDX uses the Markdown parser.
 
 **Diagnostics:**
 - Signs in the gutter only, with no text in the buffer. A line shows its worst diagnostic.
@@ -189,8 +192,9 @@ Every syntax colour keeps a contrast of 4.1 or more on them.
 | Filetype | Formatter |
 |---|---|
 | JS/TS/JSX/TSX/CSS | biome where the project has a biome config, otherwise prettierd |
-| HTML, Markdown, YAML, GraphQL | prettierd |
+| HTML, Markdown, MDX, YAML, GraphQL | prettierd |
 | Svelte | prettierd. Needs `prettier-plugin-svelte` in the project |
+| Astro | prettierd. Needs `prettier-plugin-astro` in the project |
 | Rust | rustfmt (rustup) |
 | Go | goimports, then gofumpt |
 | Python | ruff format |
@@ -319,7 +323,7 @@ blink downloads its prebuilt matcher for its release tag. If that fails, it fall
 
 ## Markdown
 
-`lua/config/markdown.lua`, `after/ftplugin/markdown.lua`.
+`lua/config/markdown.lua`, `after/ftplugin/markdown.lua`, `after/ftplugin/mdx.lua`.
 
 | Plugin | Status | Why |
 |---|---|---|
@@ -330,6 +334,10 @@ blink downloads its prebuilt matcher for its release tag. If that fails, it fall
 - Long lines wrap on screen, and real line breaks are inserted at 80 columns.
 - Enter or `o` on a `-`, `*`, `+` or `>` line starts the next item.
 
+**MDX files** get the same rendering and settings, except:
+- Long lines only wrap on screen. Real line breaks would split imports and JSX attributes.
+- `gc` comments with `{/* */}`, because MDX has no HTML comments.
+
 ## Per-project files
 
 | File | Needed for |
@@ -337,6 +345,8 @@ blink downloads its prebuilt matcher for its release tag. If that fails, it fall
 | `postgres-language-server.jsonc` | postgres_lsp attaches only where this exists (Postgres projects) |
 | `.sqruff` with `[sqruff]` / `dialect = postgres` or `dialect = sqlite` | SQL linting and formatting in the right dialect |
 | `.env` with `DB_UI_<NAME>=<url>` | Database connections. Keep it out of git |
+| `typescript` 6 in `node_modules` | The Astro language server; TypeScript 7 lacks a file it needs. `.tsx` files still use Mason's `tsc` 7 |
+| `.prettierrc` with `"plugins": ["prettier-plugin-astro"]` | Formatting `.astro` files. Install the plugin and `prettier` in the project |
 | `biome.json` | Use biome instead of prettierd for formatting |
 | `.editorconfig` | Indentation per project (built into Neovim) |
 | `.git` | Project root for the SurrealQL and sqruff servers |
@@ -346,7 +356,8 @@ blink downloads its prebuilt matcher for its release tag. If that fails, it fall
 - **Chrome debugging** is configured but untested: Chrome isn't installed on the Arch machine, and it's unknown whether it works from WSL.
 - **Debugging Rust tests** doesn't go through nextest. The test binary runs directly, so settings from `.config/nextest.toml` (environment variables, setup scripts) don't apply while debugging.
 - **mini.ai replaces Neovim's built-in visual `an` / `in`** (select by syntax node) with "around/inside next".
-- **References and renames from `.ts` files don't reach `.svelte` files.** That needs `typescript-svelte-plugin`, a plugin for the old TypeScript server; `tsc` (TypeScript 7) can't load plugins.
+- **References and renames from `.ts` files don't reach `.svelte` or `.astro` files.** That needs a plugin (e.g. `typescript-svelte-plugin`) for the old TypeScript server; `tsc` (TypeScript 7) can't load plugins.
+- **MDX has no component intelligence**: no prop completion, type errors or `gd` on components, because its language server only covers the Markdown side. `import` / `export` lines are highlighted as prose.
 - **The WSL clipboard** (`wl-clipboard`) is untested; it needs the work laptop.
 
 ## Plugins and versions

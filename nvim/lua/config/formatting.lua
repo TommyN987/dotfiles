@@ -27,7 +27,10 @@ require("conform").setup({
 		html = { "prettierd" },
 		-- Needs prettier-plugin-svelte in the project; biome formats .svelte only in part.
 		svelte = { "prettierd" },
+		-- Needs prettier-plugin-astro in the project.
+		astro = { "prettierd" },
 		markdown = { "prettierd" },
+		mdx = { "prettierd" },
 		yaml = { "prettierd" },
 		graphql = { "prettierd" },
 		rust = { "rustfmt" },

@@ -28,6 +28,8 @@ M.lsp_servers = {
 	"html",
 	"emmet_language_server",
 	"svelte",
+	"astro",
+	"mdx_analyzer",
 	"eslint",
 	"biome",
 	"gopls",

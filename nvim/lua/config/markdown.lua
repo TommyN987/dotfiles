@@ -5,4 +5,6 @@ vim.pack.add({
 	{ src = "https://github.com/MeanderingProgrammer/render-markdown.nvim", version = vim.version.range("8.*") },
 })
 
-require("render-markdown").setup()
+require("render-markdown").setup({
+	file_types = { "markdown", "mdx" },
+})

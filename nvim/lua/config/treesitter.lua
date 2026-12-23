@@ -16,6 +16,7 @@ vim.pack.add({
 })
 
 local parsers = {
+	"astro",
 	"bash",
 	"css",
 	"go",
@@ -54,6 +55,13 @@ vim.api.nvim_create_autocmd("User", {
 	end,
 })
 vim.treesitter.language.register("surrealql", { "surql" })
+
+-- There is no MDX parser in nvim-treesitter; the Markdown one covers the prose.
+vim.treesitter.language.register("markdown", { "mdx" })
+-- Used in after/queries/markdown/highlights.scm for what differs in MDX.
+vim.treesitter.query.add_predicate("is-mdx?", function(_, _, source)
+	return type(source) == "number" and vim.bo[source].filetype == "mdx"
+end)
 
 -- No-op for parsers already installed; runs in the background.
 require("nvim-treesitter").install(parsers)
